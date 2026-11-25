@@ -1,5 +1,5 @@
 class Regal:
-    # Reprezentuje jeden regál ve skladu s konečným počtem komponent
+    # Reprezentuje jeden regál ve skladu s konečným počtem dílů
 
     def __init__(self, nazev, pozice, dil, pocet):
         self.nazev = nazev
@@ -43,3 +43,21 @@ class PolozkaObjednavky:
         if rozdil < 0:
             return 0
         return rozdil
+
+class Robot:
+    # Simuluje skladového robota, který se pohybuje mezi regály a výdejním pultem
+
+    def __init__(self, jmeno):
+        self.jmeno = jmeno
+        self.aktualni_pozice = 0  # Pozice 0 představuje výdejní pult (výchozí bod)
+
+    def presun_se(self, cilova_pozice, nazev_cile):
+        # Simuluje fyzický pohyb robota na základě rozdílu hodnot pozic
+
+        vzdalenost = abs(cilova_pozice - self.aktualni_pozice)
+        if vzdalenost > 0:
+            print(
+                f"[{self.jmeno}] Přesouvám se k: {nazev_cile} "
+                f"(pozice {self.aktualni_pozice} -> {cilova_pozice}, vzdálenost: {vzdalenost} m)..."
+            )
+            self.aktualni_pozice = cilova_pozice

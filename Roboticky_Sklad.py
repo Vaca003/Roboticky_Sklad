@@ -61,3 +61,56 @@ class Robot:
                 f"(pozice {self.aktualni_pozice} -> {cilova_pozice}, vzdálenost: {vzdalenost} m)..."
             )
             self.aktualni_pozice = cilova_pozice
+    
+    def zpracuj_objednavku(self, objednavka, regaly):
+        # Projde všechny položky objednávky, pokusí se je sesbírat a uložit do krabice
+        print(f"\n=== {self.jmeno} zahajuje zpracování objednávky ===\n")
+
+        for polozka in objednavka:
+            print(f"-> Hledám dil: '{polozka.dil}' (požadováno: {polozka.pozadovany_pocet} ks)")
+
+            # Prohledávání regálů, dokud není položka splněna nebo nedojdou regály
+            for regal in regaly:
+                if polozka.stav == "splněno":
+                    break
+
+                if regal.dil == polozka.dil and regal.pocet > 0:
+                    # 1. krok: Robot dojede k regálu
+                    self.presun_se(regal.pozice, regal.nazev)
+
+                    # 2. krok: Robot odebere potřebné množství
+                    chybi = polozka.zbyva_kusy()
+                    odebrano = regal.odeber_dil(chybi)
+                    polozka.pridej_kusy(odebrano)
+
+                    print(
+                        f"   [LOG] Odebráno {odebrano} ks '{polozka.dil}' z {regal.nazev}. "
+                        f"V regálu zbývá: {regal.pocet} ks."
+                    )
+
+                    # 3. krok: Robot odveze díly zpět do krabice na balicí stanici (pozice 0)
+                    self.presun_se(0, "Balicí stanice (krabice)")
+                    print(
+                        f"   [LOG] Vloženo do krabice. Stav položky '{polozka.dil}': "
+                        f"{polozka.ziskany_pocet}/{polozka.pozadovany_pocet} ks ({polozka.stav})."
+                    )
+
+    def _vypis_zaverecny_report(self, objednavka, regaly):
+        # Vypíše souhrnný výsledek celé objednávky a konečný stav skladu
+        print("\n=== ZÁVĚREČNÝ REPORT OBJEDNÁVKY ===")
+        vse_splneno = True
+
+        for p in objednavka:
+            print(f"- {p.dil}: {p.ziskany_pocet}/{p.pozadovany_pocet} ks -> Stav: {p.stav}")
+            if p.stav != "splněno":
+                vse_splneno = False
+
+        print("\nVÝSLEDEK DODÁNÍ:")
+        if vse_splneno:
+            print("ÚSPĚCH: Celou objednávku se podařilo kompletně sestavit do krabice.")
+        else:
+            print("NEÚSPĚCH: Objednávka je nekompletní z důvodu nedostatku dílů ve skladu.")
+
+        print("\nKONEČNÝ STAV REGÁLŮ VE SKLADU:")
+        for r in regaly:
+            print(f"- {r.nazev} ({r.dil}): zbývá {r.pocet} ks")

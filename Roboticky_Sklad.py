@@ -44,6 +44,7 @@ class PolozkaObjednavky:
             return 0
         return rozdil
 
+
 class Robot:
     # Simuluje skladového robota, který se pohybuje mezi regály a výdejním pultem
 
@@ -114,3 +115,48 @@ class Robot:
         print("\nKONEČNÝ STAV REGÁLŮ VE SKLADU:")
         for r in regaly:
             print(f"- {r.nazev} ({r.dil}): zbývá {r.pocet} ks")
+
+
+def nacti_objednavku(produkty):
+    # Dotáže se uživatele na počet kusů pro každý produkt
+    objednavka = []
+    print("Zadejte požadovaný počet kusů pro každý produkt (0 = neobjednávat):\n")
+
+    for nazev in produkty:
+        while True:
+            try:
+                pocet = int(input(f"Počet kusů pro '{nazev}': "))
+                if pocet < 0:
+                    print("Chyba: Zadejte nezáporné číslo.")
+                else:
+                    if pocet > 0:
+                        objednavka.append(PolozkaObjednavky(nazev, pocet))
+                    break
+            except ValueError:
+                print("Chyba: Zadejte prosím platné celé číslo.")
+
+
+# --- NASTAVENÍ SIMULACE ---
+
+# 1. Inicializace regálů ve skladu (stav skladu se mezi jedotlivými objednávkami zachovává)
+skladove_regaly = [
+    Regal("Regál A1", 2, "Šroub M4", 4),
+    Regal("Regál A2", 4, "Šroub M4", 10),
+    Regal("Regál B1", 7, "Matice M4", 15),
+    Regal("Regál B2", 10, "Víko", 1),
+]
+
+# 2. Inicializace robota
+dostupne_produkty = ["Šroub M4", "Matice M4", "Víko"]
+robot = Robot("Robot-01")
+
+# 3. Hlavní smyčka umožňující zadávat další objednávky po dokončení předchozí
+pokracovat = "a"
+while pokracovat == "a" or pokracovat == "A":
+    uzivatelska_objednavka = nacti_objednavku(dostupne_produkty)
+
+    # 4. Spuštění robota
+    robot.zpracuj_objednavku(uzivatelska_objednavka, skladove_regaly)
+    
+    # 5. Dotaz na vytvoření další objednávky
+    pokracovat = input("\nChcete vytvořit další objednávku? (a/n): ")

@@ -96,6 +96,16 @@ class Robot:
                         f"{polozka.ziskany_pocet}/{polozka.pozadovany_pocet} ks ({polozka.stav})."
                     )
 
+            # Upozornění, pokud ve skladu nebyl dostatek kusů
+            if polozka.stav == "nesplněno":
+                print(
+                    f"   [CHYBA] Nedostatek zásob pro '{polozka.komponenta}'! "
+                    f"Chybí ještě {polozka.zbyva_kusy()} ks."
+                )
+            print("-" * 60)
+
+        self._vypis_zaverecny_report(objednavka, regaly)
+
     def _vypis_zaverecny_report(self, objednavka, regaly):
         # Vypíše souhrnný výsledek celé objednávky a konečný stav skladu
         print("\n=== ZÁVĚREČNÝ REPORT OBJEDNÁVKY ===")
@@ -120,6 +130,7 @@ class Robot:
 def nacti_objednavku(produkty):
     # Dotáže se uživatele na počet kusů pro každý produkt
     objednavka = []
+    print("\n=== ZADÁNÍ OBJEDNÁVKY ===")
     print("Zadejte požadovaný počet kusů pro každý produkt (0 = neobjednávat):\n")
 
     for nazev in produkty:
@@ -135,6 +146,7 @@ def nacti_objednavku(produkty):
             except ValueError:
                 print("Chyba: Zadejte prosím platné celé číslo.")
 
+    return objednavka
 
 # --- NASTAVENÍ SIMULACE ---
 
@@ -156,7 +168,12 @@ while pokracovat == "a" or pokracovat == "A":
     uzivatelska_objednavka = nacti_objednavku(dostupne_produkty)
 
     # 4. Spuštění robota
-    robot.zpracuj_objednavku(uzivatelska_objednavka, skladove_regaly)
+    if len(uzivatelska_objednavka) > 0:
+        robot.zpracuj_objednavku(uzivatelska_objednavka, skladove_regaly)
+    else:
+        print("\nObjednávka je prázdná. Robot zůstává na balicí stanici.")
     
     # 5. Dotaz na vytvoření další objednávky
     pokracovat = input("\nChcete vytvořit další objednávku? (a/n): ")
+
+print("\nSimulace skladu byla ukončena.")

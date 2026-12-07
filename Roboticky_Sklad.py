@@ -58,13 +58,13 @@ class Robot:
         vzdalenost = abs(cilova_pozice - self.aktualni_pozice)
         if vzdalenost > 0:
             print(
-                f"[{self.jmeno}] Přesouvám se k: {nazev_cile} "
+                f"[{self.jmeno}] se přesouvá k: {nazev_cile} "
                 f"(pozice {self.aktualni_pozice} -> {cilova_pozice}, vzdálenost: {vzdalenost} m)..."
             )
             self.aktualni_pozice = cilova_pozice
     
     def zpracuj_objednavku(self, objednavka, regaly):
-        # Projde všechny položky objednávky, pokusí se je sesbírat a uložit do krabice
+        # Projde všechny položky objednávky, pokusí se je sesbírat a přemístit je na výdejní pult
         print(f"\n=== {self.jmeno} zahajuje zpracování objednávky ===\n")
 
         for polozka in objednavka:
@@ -89,17 +89,17 @@ class Robot:
                         f"V regálu zbývá: {regal.pocet} ks."
                     )
 
-                    # 3. krok: Robot odveze díly zpět do krabice na balicí stanici (pozice 0)
-                    self.presun_se(0, "Balicí stanice (krabice)")
+                    # 3. krok: Robot odveze díly zpět na výdejní pult (pozice 0)
+                    self.presun_se(0, "Výdejní pult")
                     print(
-                        f"   [LOG] Vloženo do krabice. Stav položky '{polozka.dil}': "
+                        f"   [LOG] Umístěno na výdejní pult. Stav položky '{polozka.dil}': "
                         f"{polozka.ziskany_pocet}/{polozka.pozadovany_pocet} ks ({polozka.stav})."
                     )
 
             # Upozornění, pokud ve skladu nebyl dostatek kusů
             if polozka.stav == "nesplněno":
                 print(
-                    f"   [CHYBA] Nedostatek zásob pro '{polozka.komponenta}'! "
+                    f"   [CHYBA] Nedostatek zásob pro '{polozka.dil}'! "
                     f"Chybí ještě {polozka.zbyva_kusy()} ks."
                 )
             print("-" * 60)
@@ -116,9 +116,9 @@ class Robot:
             if p.stav != "splněno":
                 vse_splneno = False
 
-        print("\nVÝSLEDEK DODÁNÍ:")
+        print("\nZKOMPLETOVÁNÍ OBJEDNÁVKY:")
         if vse_splneno:
-            print("ÚSPĚCH: Celou objednávku se podařilo kompletně sestavit do krabice.")
+            print("ÚSPĚCH: Celou objednávku se podařilo kompletně sestavit.")
         else:
             print("NEÚSPĚCH: Objednávka je nekompletní z důvodu nedostatku dílů ve skladu.")
 
@@ -153,9 +153,9 @@ def nacti_objednavku(produkty):
 # 1. Inicializace regálů ve skladu (stav skladu se mezi jedotlivými objednávkami zachovává)
 skladove_regaly = [
     Regal("Regál A1", 2, "Šroub M4", 4),
-    Regal("Regál A2", 4, "Šroub M4", 10),
-    Regal("Regál B1", 7, "Matice M4", 15),
-    Regal("Regál B2", 10, "Víko", 1),
+    Regal("Regál A2", 2, "Šroub M4", 10),
+    Regal("Regál B1", 4, "Matice M4", 15),
+    Regal("Regál C1", 6, "Víko", 2),
 ]
 
 # 2. Inicializace robota
@@ -171,7 +171,7 @@ while pokracovat == "a" or pokracovat == "A":
     if len(uzivatelska_objednavka) > 0:
         robot.zpracuj_objednavku(uzivatelska_objednavka, skladove_regaly)
     else:
-        print("\nObjednávka je prázdná. Robot zůstává na balicí stanici.")
+        print("\nObjednávka je prázdná. Robot zůstává u výdejního pultu.")
     
     # 5. Dotaz na vytvoření další objednávky
     pokracovat = input("\nChcete vytvořit další objednávku? (a/n): ")

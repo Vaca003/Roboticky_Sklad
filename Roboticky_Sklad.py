@@ -150,30 +150,33 @@ def nacti_objednavku(produkty):
 
 # --- NASTAVENÍ SIMULACE ---
 
-# 1. Inicializace regálů ve skladu (stav skladu se mezi jedotlivými objednávkami zachovává)
-skladove_regaly = [
-    Regal("Regál A1", 2, "Šroub M4", 4),
-    Regal("Regál A2", 2, "Šroub M4", 10),
-    Regal("Regál B1", 4, "Matice M4", 15),
-    Regal("Regál C1", 6, "Víko", 2),
-]
+# Podmínka pro spuštění při přímém spuštění souboru, ne při testu
+if __name__ == "__main__":
 
-# 2. Inicializace robota
-dostupne_produkty = ["Šroub M4", "Matice M4", "Víko"]
-robot = Robot("Robot-01")
+    # 1. Inicializace regálů ve skladu (stav skladu se mezi jedotlivými objednávkami zachovává)
+    skladove_regaly = [
+        Regal("Regál A1", 2, "Šroub M4", 4),
+        Regal("Regál A2", 2, "Šroub M4", 10),
+        Regal("Regál B1", 4, "Matice M4", 15),
+        Regal("Regál C1", 6, "Víko", 2),
+    ]
 
-# 3. Hlavní smyčka umožňující zadávat další objednávky po dokončení předchozí
-pokracovat = "a"
-while pokracovat == "a" or pokracovat == "A":
-    uzivatelska_objednavka = nacti_objednavku(dostupne_produkty)
+    # 2. Inicializace robota
+    dostupne_produkty = ["Šroub M4", "Matice M4", "Víko"]
+    robot = Robot("Robot-01")
 
-    # 4. Spuštění robota
-    if len(uzivatelska_objednavka) > 0:
-        robot.zpracuj_objednavku(uzivatelska_objednavka, skladove_regaly)
-    else:
-        print("\nObjednávka je prázdná. Robot zůstává u výdejního pultu.")
-    
-    # 5. Dotaz na vytvoření další objednávky
-    pokracovat = input("\nChcete vytvořit další objednávku? (a/n): ")
+    # 3. Hlavní smyčka umožňující zadávat další objednávky po dokončení předchozí
+    pokracovat = "a"
+    while pokracovat == "a" or pokracovat == "A":
+        uzivatelska_objednavka = nacti_objednavku(dostupne_produkty)
 
-print("\nSimulace skladu byla ukončena.")
+        # 4. Spuštění robota
+        if len(uzivatelska_objednavka) > 0:
+            robot.zpracuj_objednavku(uzivatelska_objednavka, skladove_regaly)
+        else:
+            print("\nObjednávka je prázdná. Robot zůstává u výdejního pultu.")
+        
+        # 5. Dotaz na vytvoření další objednávky
+        pokracovat = input("\nChcete vytvořit další objednávku? (a/n): ")
+
+    print("\nSimulace skladu byla ukončena.")

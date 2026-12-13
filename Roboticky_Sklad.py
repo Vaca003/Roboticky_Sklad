@@ -131,7 +131,7 @@ def nacti_objednavku(produkty):
     # Dotáže se uživatele na počet kusů pro každý produkt
     objednavka = []
     print("\n=== ZADÁNÍ OBJEDNÁVKY ===")
-    print("Zadejte požadovaný počet kusů pro každý produkt (0 = neobjednávat):\n")
+    print("Zadejte požadovaný počet kusů pro každý díl (0 = neobjednávat):\n")
 
     for nazev in produkty:
         while True:
@@ -152,31 +152,24 @@ def nacti_objednavku(produkty):
 
 # Podmínka pro spuštění při přímém spuštění souboru, ne při testu
 if __name__ == "__main__":
+    
+    from Nastaveni_Simulace import setup_simulace
 
-    # 1. Inicializace regálů ve skladu (stav skladu se mezi jedotlivými objednávkami zachovává)
-    skladove_regaly = [
-        Regal("Regál A1", 2, "Šroub M4", 4),
-        Regal("Regál A2", 2, "Šroub M4", 10),
-        Regal("Regál B1", 4, "Matice M4", 15),
-        Regal("Regál C1", 6, "Víko", 2),
-    ]
+    # Načtení počátečního nastavení ze souboru Nastaveni_Simulace.py
+    skladove_regaly, dostupne_produkty, robot = setup_simulace()
 
-    # 2. Inicializace robota
-    dostupne_produkty = ["Šroub M4", "Matice M4", "Víko"]
-    robot = Robot("Robot-01")
-
-    # 3. Hlavní smyčka umožňující zadávat další objednávky po dokončení předchozí
-    pokracovat = "a"
+    # Hlavní smyčka umožňující zadávat další objednávky po dokončení předchozí
+    pokracovat = "a" # Spuštění první objednávky
     while pokracovat == "a" or pokracovat == "A":
         uzivatelska_objednavka = nacti_objednavku(dostupne_produkty)
-
-        # 4. Spuštění robota
+    
+        # 1. Spuštění robota
         if len(uzivatelska_objednavka) > 0:
             robot.zpracuj_objednavku(uzivatelska_objednavka, skladove_regaly)
         else:
             print("\nObjednávka je prázdná. Robot zůstává u výdejního pultu.")
-        
-        # 5. Dotaz na vytvoření další objednávky
+    
+        # 2. Dotaz na vytvoření další objednávky
         pokracovat = input("\nChcete vytvořit další objednávku? (a/n): ")
-
+    
     print("\nSimulace skladu byla ukončena.")

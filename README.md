@@ -1,48 +1,46 @@
-## Automated Warehouse Simulation
+## Simulace skladového robota
 
-This repository contains a console-based simulation of an automated warehouse where a robotic unit collects requested components from storage shelves and delivers them to the pickup counter.
+Tento repozitář obsahuje simulaci automatizovaného skladu, ve které robotická jednotka sbírá požadované komponenty ze skladových regálů a následně je doručuje na výdejní pult.
 
-## Current Features
+## Aktuální funkce
 
-* 1D coordinate-based warehouse layout with a central pickup counter
-* Multiple storage shelves (`Regal`) with defined positions, component types, and finite stock quantities
-* Interactive console input for creating custom orders with input validation
-* Order items (`PolozkaObjednavky`) tracking requested quantities, collected quantities, and fulfillment status
-* Automated warehouse robot (`Robot`) calculating movement distances between shelves and the pickup counter
-* Partial order fulfillment across multiple shelves when a single shelf does not have enough stock
-* Detailed step-by-step console logging of robot movements, item pickups, and box deliveries
-* Final summary report showing order completion status and remaining stock on all shelves
-* Continuous simulation loop allowing the user to submit multiple consecutive orders while preserving the current warehouse inventory
+* Jednorozměrné uspořádání skladu s regály a výdejním pultem
+* Více skladových regálů (`Regal`) s definovanými pozicemi, typy dílů a omezeným množstvím zásob
+* Interaktivní vytváření vlastních objednávek s kontrolou platnosti zadaných hodnot
+* Položky objednávky (`PolozkaObjednavky`) sledující požadované a sesbírané množství dílů a stav (splnění) celé objednávky
+* Automatizovaný skladový robot (`Robot`) měřící vzdálenosti přesunů mezi regály a výdejním pultem
+* Částečné plnění objednávek z více regálů v případě, že jeden regál nemá dostatek zásob
+* Podrobné popisování všech procesů (pohybů robota, odebírání dílů a ukládání do krabice)
+* Závěrečný souhrnný report zobrazující stav dokončení objednávky a zbývající zásoby ve všech regálech
+* Kontinuální simulace umožňující uživateli zadávat více po sobě jdoucích objednávek při zachování aktuálního stavu skladu
+* Možnost testování pomocí `assert` pro ověření klíčových operací skladu
 
-## Project Structure
+## Struktura projektu
 
-* `Roboticky_Sklad.py` – Main program containing all classes (`Regal`, `PolozkaObjednavky`, `Robot`), interactive order input logic, and the simulation loop
-* `Test.py` – Basic testing of important methods using `assert` statements
+* `Roboticky_Sklad.py` – Hlavní program obsahující všechny třídy (`Regal`, `PolozkaObjednavky`, `Robot`), logiku interaktivního zadávání objednávek a simulační smyčku
+* `Nastaveni_Simulace.py` – Konfigurace skladových regálů a komponent v nich uložených (umožňuje snadnou úpravu rozložení skladu)
+* `Test.py` – Základní testování důležitých metod (`odeber_komponentu`, `pridej_kusy`, `zpracuj_objednavku`) pomocí `assert`
 
-## Technologies
+## Technologie
 
-* Python 3
+* Python 3.x
 
-## Installation
+## Instalace
 
-No external libraries are required to run this project. Make sure you have Python 3 installed on your system.
+Ujistěte se, že máte nainstalovaný Python 3.x. Ke spuštění tohoto projektu nejsou potřeba žádné externí knihovny.
 
-## Running the simulation
+## Spuštění simulace
 
-Navigate to the project directory in the terminal and run the simulation using the following command:
+V terminálu přejděte do složky s projektem a spusťte simulaci pomocí následujícího příkazu:
 
 ```bash
 python Roboticky_Sklad.py
 ```
 
-To create an order, follow the on-screen prompts to enter the desired quantities for each component and choose whether to create another order after completion.
+Postupujte podle pokynů na obrazovce. Zadejte požadované počty kusů pro jednotlivé díly. Po dokončení zvolte, zda chcete vytvořit další objednávku.
 
-To run the basic tests, navigate to the project directory in the terminal and use the following command:
+Pro spuštění základních testů přejděte v terminálu do složky s projektem a použijte následující příkaz:
 
 ```bash
 python Test.py
 ```
-
-## Status of the project
-
-The project implements a functional object-oriented simulation of an automated warehouse order-picking process using pure Python without external libraries, including basic tests.

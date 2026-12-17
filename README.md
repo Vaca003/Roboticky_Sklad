@@ -15,6 +15,10 @@ Tento repozitář obsahuje simulaci automatizovaného skladu, ve které robotick
 * Kontinuální simulace umožňující uživateli zadávat více po sobě jdoucích objednávek při zachování aktuálního stavu skladu
 * Možnost testování pomocí `assert` pro ověření klíčových operací skladu
 
+## Schéma prostředí simulace
+
+![Schéma prostředí simulace](images/Schema_Skladu.jpg)
+
 ## Struktura projektu
 
 * `Roboticky_Sklad.py` – Hlavní program obsahující všechny třídy (`Regal`, `PolozkaObjednavky`, `Robot`), logiku interaktivního zadávání objednávek a simulační smyčku
